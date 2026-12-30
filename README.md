@@ -41,7 +41,7 @@ Other software versions have not been tested.
 The version numbers in `release.json` and `mst2-menu-info.conf` **must be changed together**. If only one is changed, the install reports success but the CarPlay menu disappears.
 
 ## Screenshots
-Confirmed working in the car: the checkbox in tyre settings, and live temperatures (green) next to each tyre's pressure.
+Confirmed working in the car: the checkbox in tyre settings, and the temperature shown next to each tyre's pressure. The colour is not fixed — it shifts smoothly with the temperature (roughly: blue when cold, green in the normal range, yellow when warm, red when hot).
 
 ![Tyre settings screen](screenshots/tyre-settings.jpg)
 ![Tyre pressure screen with temperatures](screenshots/tyre-pressure-screen.jpg)
