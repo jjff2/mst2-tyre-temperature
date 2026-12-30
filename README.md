@@ -13,9 +13,17 @@ This is an **add-on** to [tetesh/mst2-delphi-mod](https://github.com/tetesh/mst2
 |---|---|
 | `tools/Patcher.java` | Uses ASM to insert hook calls into factory classes |
 | `src/vw/ui/tyretemperature/Hook.java` | Bridge code called by the inserted hooks |
+| `src/vw/ui/tyretemperature/TyreTemperatureVerticalUI.java` | Draws the temperature on the factory tyre pressure screen |
+| `src/vw/ui/tyretemperature/SmartPressure.java` | Shows the reference (baseline) tyre pressure next to a tyre whose warning light is on |
+| `src/vw/ui/tyretemperature/TyreTemperatureModel.java`, `TyreTemperatureAdapter.java`, `TyreTemperatureLayout.java`, `TyreTemperatureColor.java`, `TyreTemperatureUI.java` | Data model, binding and layout for the tyre temperature display |
+| `src/vw/ui/tyretemperature/DisplayPreference.java` | Stores the on/off and colour preference for the display |
+| `src/vw/ui/tyretemperature/TireMenuBridge.java`, `TireMenuProbe.java`, `TireSettingsAction.java` | The on/off checkbox row added to the factory tyre-settings page |
+| `src/vw/ui/tyretemperature/TyreFiles.java`, `RdkCapability.java`, `TyreWords.java` | File paths, capability checks, and on-screen text (English and Chinese) |
+| `src/de/vw/mib/widgets/JFTyreListAccess.java` | Reads tyre list data from the factory widget framework |
 
-**Not included:** factory firmware files, patched factory classes, the tyre temperature jar, and the installer package. This repository alone **cannot yet be built or installed**.
-The source here is an earlier version and does not exactly match the package currently running in the car.
+These files were reviewed and cleaned up by hand after decompiling; they are not identical line-for-line to what omono originally shared — this is an independently modified version. Shared here with omono's permission.
+
+**Not included:** factory firmware files, patched factory classes, the tyre temperature jar, and the installer package. This repository alone **cannot yet be built or installed** — you still need `tools/Patcher.java` run against the factory classes to produce a working package.
 
 ## Tested on
 - Software MST2_CN_VW_P0890D, HMI H29.319.58, variant 17265 (Asia)
@@ -31,6 +39,12 @@ Other software versions have not been tested.
 
 ## Packaging note
 The version numbers in `release.json` and `mst2-menu-info.conf` **must be changed together**. If only one is changed, the install reports success but the CarPlay menu disappears.
+
+## Screenshots
+Confirmed working in the car: the checkbox in tyre settings, and live temperatures (green) next to each tyre's pressure.
+
+![Tyre settings screen](screenshots/tyre-settings.jpg)
+![Tyre pressure screen with temperatures](screenshots/tyre-pressure-screen.jpg)
 
 ## Risk
 Modifying head unit firmware can leave the unit unable to boot. Make a full backup first and proceed at your own risk. This project is not affiliated with Volkswagen or Delphi.
