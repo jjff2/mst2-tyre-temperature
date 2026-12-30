@@ -1,0 +1,6 @@
+*.class
+*.jar
+*.jxe
+*.zip
+result/
+backup*/
